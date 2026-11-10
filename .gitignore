@@ -1,0 +1,9 @@
+# secrets and credentials
+*.agekey
+keys.txt
+*.secret.yaml
+kubeconfig*
+.env
+
+# private blog drafts
+docs/blog/
