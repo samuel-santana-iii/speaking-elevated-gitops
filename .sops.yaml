@@ -1,0 +1,4 @@
+creation_rules:
+  - path_regex: .*\.sops\.ya?ml$          # applies to files named like db.sops.yaml
+    encrypted_regex: ^(data|stringData)$  # encrypt only what's under these keys
+    age: age10dvk7g32u0v56k220uv3uxkxzzqut2mq9htxkfe6hqpftdr295dq3yzf76   # PUBLIC key
