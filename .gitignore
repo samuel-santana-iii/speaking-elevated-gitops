@@ -7,3 +7,6 @@ kubeconfig*
 
 # private blog drafts
 docs/blog/
+
+# local direnv config
+.envrc
