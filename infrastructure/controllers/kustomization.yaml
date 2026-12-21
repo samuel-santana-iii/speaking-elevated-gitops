@@ -1,0 +1,5 @@
+# Placeholder: phase 5 adds cert-manager (and other controllers) here.
+# A kustomization with an empty list builds to nothing; a completely empty file fails.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: []

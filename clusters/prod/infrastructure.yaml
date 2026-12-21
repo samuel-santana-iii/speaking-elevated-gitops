@@ -1,0 +1,36 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: infra-controllers
+  namespace: flux-system        # Flux objects live in flux-system
+spec:
+  interval: 10m                 # re-apply and drift check every 10 minutes
+  retryInterval: 1m             # after a failure, retry sooner than 10 minutes
+  timeout: 5m                   # give up on one apply/health wait after 5 minutes
+  wait: true                    # Ready only when the applied objects are healthy
+  prune: true                   # remove objects deleted from Git
+  path: ./infrastructure/controllers
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: infra-configs
+  namespace: flux-system
+spec:
+  dependsOn: 
+    - name: infra-controllers
+  decryption: 
+    provider: sops
+    secretRef: {name: sops-age}
+  interval: 10m                 # re-apply and drift check every 10 minutes
+  retryInterval: 1m             # after a failure, retry sooner than 10 minutes
+  timeout: 5m                   # give up on one apply/health wait after 5 minutes
+  wait: true                    # Ready only when the applied objects are healthy
+  prune: true                   # remove objects deleted from Git
+  path: ./infrastructure/configs
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

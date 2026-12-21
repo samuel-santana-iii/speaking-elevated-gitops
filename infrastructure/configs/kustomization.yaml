@@ -1,0 +1,4 @@
+# Placeholder: phase 5 adds the ClusterIssuers and the Traefik HelmChartConfig here.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: []
